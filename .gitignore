@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+build/
+*.pth
+*.pt
+*.bin
+*.safetensors
+.ipynb_checkpoints/
