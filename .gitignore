@@ -1,0 +1,26 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies & Build
+node_modules
+dist
+dist-ssr
+*.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python / Uni-Hema
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.bin
+*.safetensors
+build/
+.ipynb_checkpoints/
+Uni-Hema-main/
