@@ -344,10 +344,28 @@ def draw_boxes(image, boxes, labels, scores, threshold=0.25, iou_thresh=0.5):
     order = np.argsort(-scores_np)
 
     keep = np.ones(len(scores_np), dtype=bool)
-    try:
-        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 28)
-    except OSError:
-        font = ImageFont.load_default()
+    scale = max(1.0, min(w, h) / 600.0)
+    box_width = max(4, int(round(4.5 * scale)))
+    halo_width = box_width + max(3, int(round(3.0 * scale)))
+    font_size = max(16, int(round(18 * scale)))
+
+    font = None
+    for font_path in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "arialbd.ttf",
+        "Arial.ttf",
+    ):
+        try:
+            font = ImageFont.truetype(font_path, font_size)
+            break
+        except OSError:
+            continue
+    if font is None:
+        try:
+            font = ImageFont.load_default(size=font_size)
+        except TypeError:
+            font = ImageFont.load_default()
+
     # 🔥 NMS-like suppression
     for i in range(len(order)):
         idx_i = order[i]
@@ -368,17 +386,45 @@ def draw_boxes(image, boxes, labels, scores, threshold=0.25, iou_thresh=0.5):
                 keep[idx_j] = False
                 scores_np[idx_j] = 0.0  # 🔥 update score
 
-    # 🔥 Draw only valid boxes
+    # 🔥 Draw only valid boxes with high-contrast halo + label badge
+    box_color = "#FF1744"
+    halo_color = "#FFFFFF"
+    badge_bg = "#D90429"
+    badge_fg = "#FFFFFF"
+
     for i in range(len(boxes_xyxy)):
         if not keep[i] or scores_np[i] < threshold:
             continue
 
         x1, y1, x2, y2 = boxes_xyxy[i]
+        x1 = max(0, min(w - 1, float(x1)))
+        y1 = max(0, min(h - 1, float(y1)))
+        x2 = max(0, min(w - 1, float(x2)))
+        y2 = max(0, min(h - 1, float(y2)))
 
-        draw.rectangle([x1, y1, x2, y2], outline="red", width=3)
+        # Outer white halo + bold inner crimson box so it stands out on any stain
+        draw.rectangle([x1, y1, x2, y2], outline=halo_color, width=halo_width)
+        draw.rectangle([x1, y1, x2, y2], outline=box_color, width=box_width)
 
-        text = f"{labels[i]}" #: {scores_np[i]:.2f}"
-        draw.text((x1+5, y1+5), text, fill="red",font= font)
+        text = f"{labels[i]} {scores_np[i]:.0%}"
+        tb = draw.textbbox((0, 0), text, font=font)
+        tw = tb[2] - tb[0]
+        th = tb[3] - tb[1]
+        pad_x = max(6, int(round(6 * scale)))
+        pad_y = max(4, int(round(4 * scale)))
+        badge_w = tw + 2 * pad_x
+        badge_h = th + 2 * pad_y
+
+        bx1 = max(0.0, min(x1, w - badge_w))
+        by1 = y1 - badge_h - 2
+        if by1 < 0:
+            by1 = min(y1 + 2, max(0.0, h - badge_h))
+        bx2 = bx1 + badge_w
+        by2 = by1 + badge_h
+
+        draw.rectangle([bx1 - 1, by1 - 1, bx2 + 1, by2 + 1], fill=halo_color)
+        draw.rectangle([bx1, by1, bx2, by2], fill=badge_bg)
+        draw.text((bx1 + pad_x - tb[0], by1 + pad_y - tb[1]), text, fill=badge_fg, font=font)
 
     # Convert scores back to torch (optional, keeps pipeline consistent)
     updated_scores = torch.tensor(scores_np)
