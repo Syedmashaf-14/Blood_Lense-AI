@@ -449,20 +449,26 @@ def dino_inference(pil_image,task, prompt):
         )
 
         # Output text
-        num_detections = sum(scores > threshold)
-
         score_mask = scores > threshold
+        num_detections = int(score_mask.sum().item())
+        detected_labels = [
+            label_names[idx] for idx, ok in enumerate(score_mask.tolist()) if ok
+        ]
+        from collections import Counter
+        cell_counts = Counter(detected_labels)
+        cells_summary = ", ".join(f"{name} ({cnt})" for name, cnt in cell_counts.items())
+
         if task == "Detection with Morphology":
             morphology_labels= output['morphology_labels'].detach().cpu()
             filtered_morphology = morphology_labels[score_mask] if morphology_labels is not None else None
-        # if filtered_morphology is not None and filtered_morphology.shape[0] > 0:
             result_list, morphology_text = get_morphology_result(filtered_morphology)
-            text_output = f"{num_detections} Cells Detected  and  {morphology_text}"
+            prefix = f"{num_detections} Cells Detected ({cells_summary})" if cells_summary else f"{num_detections} Cells Detected"
+            text_output = f"{prefix} and {morphology_text}"
             output_image = annotated_image
         elif task == "Detection":
             morphology_text = "No morphology predictions available."
             result_list = []
-            text_output = f"{num_detections} Cells Detected"
+            text_output = f"{num_detections} Cells Detected: {cells_summary}" if cells_summary else "0 Cells Detected"
             output_image = annotated_image
         elif task == "Segmentation":
             pred_masks = outputs['pred_mask'] # shape: (B, 64, 64)
