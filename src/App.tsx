@@ -1133,6 +1133,7 @@ function Workspace({
 
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [expandedImage, setExpandedImage] = useState<string | null>(null);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([
     {
@@ -1842,12 +1843,19 @@ function Workspace({
 
                   {status === "done" && (
                     <div className="completed-result">
-                      <div className="result-image">
+                      <div
+                        className="result-image clickable"
+                        onClick={() => resultImage && setExpandedImage(resultImage)}
+                        title="Click to zoom full-size"
+                      >
                         {resultImage && (
-                          <img
-                            src={resultImage}
-                            alt="Analyzed blood microscopy sample"
-                          />
+                          <>
+                            <img
+                              src={resultImage}
+                              alt="Analyzed blood microscopy sample"
+                            />
+                            <span className="zoom-hint">Click to zoom</span>
+                          </>
                         )}
                       </div>
                       <div className="answer-box">
@@ -2204,6 +2212,30 @@ function Workspace({
           <strong>Built for clarity. Designed for care.</strong>
         </footer>
       </section>
+
+      {expandedImage && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setExpandedImage(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="lightbox-card" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-head">
+              <h3>Prediction Output — {task}</h3>
+              <button type="button" onClick={() => setExpandedImage(null)}>
+                ✕
+              </button>
+            </div>
+            <img
+              src={expandedImage}
+              alt="Full-resolution prediction output"
+              className="lightbox-img"
+            />
+            {answerText && <p className="lightbox-caption">{answerText}</p>}
+          </div>
+        </div>
+      )}
 
       {helpOpen && (
         <div
