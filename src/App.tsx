@@ -1135,6 +1135,7 @@ function Workspace({
   const [helpOpen, setHelpOpen] = useState(false);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [notifications, setNotifications] = useState<NotificationItem[]>([
     {
       id: "n-1",
@@ -1495,18 +1496,38 @@ function Workspace({
     settings: "Workspace settings",
   };
 
+  const selectNav = (section: NavSection) => {
+    setActiveNav(section);
+    setMobileNavOpen(false);
+  };
+
   return (
     <main className="app-shell">
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
+      {mobileNavOpen && (
+        <div
+          className="sidebar-backdrop"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
-      <aside className="sidebar">
+      <aside className={`sidebar ${mobileNavOpen ? "open" : ""}`}>
         <div className="brand">
           <BrandMark />
           <div>
             <strong>BLOOD LENSE</strong>
             <span>AI PROJECT</span>
           </div>
+          <button
+            type="button"
+            className="sidebar-close-btn"
+            aria-label="Close navigation"
+            onClick={() => setMobileNavOpen(false)}
+          >
+            ✕
+          </button>
         </div>
 
         <nav aria-label="Primary navigation">
@@ -1514,7 +1535,7 @@ function Workspace({
           <button
             type="button"
             className={`nav-item ${activeNav === "analysis" ? "active" : ""}`}
-            onClick={() => setActiveNav("analysis")}
+            onClick={() => selectNav("analysis")}
           >
             <Icon>
               <path d="M12 2v20M2 12h20" />
@@ -1526,7 +1547,7 @@ function Workspace({
           <button
             type="button"
             className={`nav-item ${activeNav === "history" ? "active" : ""}`}
-            onClick={() => setActiveNav("history")}
+            onClick={() => selectNav("history")}
           >
             <Icon>
               <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
@@ -1540,7 +1561,7 @@ function Workspace({
             <button
               type="button"
               className={`nav-item ${activeNav === "team" ? "active" : ""}`}
-              onClick={() => setActiveNav("team")}
+              onClick={() => selectNav("team")}
             >
               <Icon>
                 <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8" />
@@ -1552,7 +1573,7 @@ function Workspace({
           <button
             type="button"
             className={`nav-item ${activeNav === "settings" ? "active" : ""}`}
-            onClick={() => setActiveNav("settings")}
+            onClick={() => selectNav("settings")}
           >
             <Icon>
               <circle cx="12" cy="12" r="3" />
@@ -1607,9 +1628,21 @@ function Workspace({
 
       <section className="workspace" id="analysis">
         <header className="topbar">
-          <div>
-            <span className="eyebrow">BLOOD LENSE AI</span>
-            <h1>{pageTitles[activeNav]}</h1>
+          <div className="topbar-left">
+            <button
+              type="button"
+              className="icon-button mobile-menu-btn"
+              aria-label="Open navigation menu"
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <Icon>
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </Icon>
+            </button>
+            <div>
+              <span className="eyebrow">BLOOD LENSE AI</span>
+              <h1>{pageTitles[activeNav]}</h1>
+            </div>
           </div>
           <div className="top-actions">
             <div className="notif-wrap">
