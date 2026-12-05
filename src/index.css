@@ -820,7 +820,7 @@
 
 .nav-label {
   padding: 0 12px 10px;
-  color: #555e70;
+  color: #cbd5e1;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -838,7 +838,7 @@
   padding: 11px 12px;
   border: 1px solid transparent;
   border-radius: 9px;
-  color: #858e9f;
+  color: #f1f5f9;
   background: transparent;
   font-size: 13px;
   font-weight: 500;
@@ -871,7 +871,7 @@
   align-items: center;
   gap: 8px;
   padding: 12px;
-  color: #687184;
+  color: #e2e8f0;
   font-size: 10px;
 }
 
@@ -984,13 +984,13 @@
 
 .user-card span {
   margin-top: 3px;
-  color: #626b7b;
+  color: #cbd5e1;
   font-size: 9px;
 }
 
 .user-card button {
   border: 0;
-  color: #747c8d;
+  color: #e2e8f0;
   background: transparent;
 }
 
@@ -1018,7 +1018,7 @@
   gap: 12px;
 }
 
-.mobile-menu-btn,
+.icon-button.mobile-menu-btn,
 .sidebar-close-btn,
 .sidebar-backdrop {
   display: none;
@@ -1123,7 +1123,7 @@
 
 .notif-empty {
   margin: 12px 0 4px;
-  color: #7d8698;
+  color: #e2e8f0;
   font-size: 11px;
 }
 
@@ -1136,8 +1136,8 @@
 }
 
 .notif-item strong { font-size: 11px; }
-.notif-item span { color: #9ea6b7; font-size: 11px; }
-.notif-item small { color: #5f697b; font-size: 10px; }
+.notif-item span { color: #f1f5f9; font-size: 11px; }
+.notif-item small { color: #cbd5e1; font-size: 10px; }
 
 .icon-button,
 .help-button {
@@ -1192,7 +1192,7 @@
 .intro p {
   max-width: 440px;
   margin: 0 0 3px;
-  color: #7d8698;
+  color: #eef1f7;
   font-size: 12px;
   line-height: 1.65;
 }
@@ -1261,8 +1261,8 @@
 
 .panel-heading p {
   margin: 4px 0 0;
-  color: #656e7e;
-  font-size: 9px;
+  color: #e2e8f0;
+  font-size: 10px;
 }
 
 .text-button {
@@ -1336,7 +1336,7 @@
 
 .drop-content p {
   margin: 5px 0 13px;
-  color: #757e90;
+  color: #f1f5f9;
   font-size: 11px;
 }
 
@@ -1345,8 +1345,8 @@
 }
 
 .drop-content small {
-  color: #4f5869;
-  font-size: 8px;
+  color: #cbd5e1;
+  font-size: 9px;
 }
 
 .has-image > img {
@@ -1393,8 +1393,8 @@
 
 .image-meta span {
   margin-top: 2px;
-  color: #5e687a;
-  font-size: 8px;
+  color: #cbd5e1;
+  font-size: 9px;
 }
 
 .image-meta button {
@@ -1409,12 +1409,12 @@
   align-items: center;
   gap: 7px;
   margin-top: 10px;
-  color: #505a6b;
-  font-size: 8px;
+  color: #cbd5e1;
+  font-size: 9px;
 }
 
 .privacy-note svg {
-  color: #6d778a;
+  color: #e2e8f0;
 }
 
 .complete-badge {
@@ -1458,7 +1458,7 @@
 .empty-state p {
   max-width: 320px;
   margin: 5px 0 0;
-  color: #828c9f;
+  color: #f1f5f9;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -1628,11 +1628,12 @@
   align-items: center;
   gap: 8px;
   padding: 7px 9px;
-  border: 1px solid rgba(153, 165, 188, 0.15);
+  border: 1px solid rgba(153, 165, 188, 0.22);
   border-radius: 7px;
-  color: #808999;
-  background: rgba(255, 255, 255, 0.018);
-  font-size: 9px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 10px;
+  font-weight: 500;
   text-align: left;
   transition: 160ms ease;
 }
@@ -1644,9 +1645,9 @@
   flex: 0 0 22px;
   place-items: center;
   border-radius: 5px;
-  color: #687182;
-  background: rgba(255, 255, 255, 0.045);
-  font-size: 7px;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 8px;
   font-weight: 700;
 }
 
@@ -1685,14 +1686,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #9ca4b3;
-  font-size: 9px;
+  color: #ffffff;
+  font-size: 10px;
   font-weight: 500;
 }
 
 .prompt-field small {
-  color: #555f70;
-  font-size: 6px;
+  color: #cbd5e1;
+  font-size: 7px;
   letter-spacing: 0.14em;
 }
 
@@ -1722,7 +1723,7 @@
   font-size: 11px;
 }
 
-.prompt-field input::placeholder { color: #50596a; }
+.prompt-field input::placeholder { color: #cbd5e1; }
 
 .analyze-button {
   display: flex;
@@ -1748,8 +1749,8 @@
 
 .analyze-button:disabled {
   cursor: not-allowed;
-  border-color: #313746;
-  color: #656d7c;
+  border-color: #3f4758;
+  color: #e2e8f0;
   background: #181d28;
   box-shadow: none;
 }
@@ -1997,21 +1998,21 @@ footer {
   align-items: center;
   gap: 11px;
   padding: 17px 3px 0;
-  color: #4b5567;
-  font-size: 7px;
+  color: #cbd5e1;
+  font-size: 8px;
 }
 
 footer i {
   width: 2px;
   height: 2px;
   border-radius: 50%;
-  background: #596273;
+  background: #cbd5e1;
 }
 
 footer strong {
   margin-left: auto;
-  color: #5c6575;
-  font-size: 7px;
+  color: #e2e8f0;
+  font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2069,7 +2070,7 @@ footer strong {
     transform: translateX(0);
   }
 
-  .mobile-menu-btn,
+  .icon-button.mobile-menu-btn,
   .sidebar-close-btn {
     display: inline-flex;
     align-items: center;
