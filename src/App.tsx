@@ -924,7 +924,7 @@ function LoginPage({
                       type="email"
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
-                      placeholder="name@hospital.org"
+                      placeholder="name@gmail.com"
                     />
                   </div>
                 </label>
