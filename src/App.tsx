@@ -73,12 +73,13 @@ const API_BASE_URL = (
 const ACCOUNTS_KEY = "bloodlense_accounts_v1";
 const SESSION_KEY = "bloodlense_session_v1";
 const HISTORY_KEY = "bloodlense_history_v1";
+const ADMIN_EMAIL = "m.mashafzaidi@yahoo.com";
 
 const DEFAULT_ACCOUNTS: UserAccount[] = [
   {
     id: "acc-admin-1",
-    name: "Dr. Aisha Rahman",
-    email: "admin@bloodlense.ai",
+    name: "Mashaf Zaidi",
+    email: ADMIN_EMAIL,
     password: "Admin@123",
     role: "admin",
     title: "Lead Clinical Admin",
@@ -691,7 +692,7 @@ function LoginPage({
                         setRegEmail(e.target.value);
                         setFieldErrors((p) => ({ ...p, regEmail: "" }));
                       }}
-                      placeholder="sara@hospital.org"
+                      placeholder="sara@gmail.com"
                     />
                   </div>
                   {fieldErrors.regEmail && (
@@ -2066,7 +2067,7 @@ function Workspace({
                       type="email"
                       value={inviteEmail}
                       onChange={(e) => setInviteEmail(e.target.value)}
-                      placeholder="bilal@hospital.org"
+                      placeholder="bilal@gmail.com"
                     />
                   </label>
                   <label>
@@ -2119,13 +2120,6 @@ function Workspace({
                     <span className={`role-badge ${acc.role}`}>{acc.role}</span>
                     {acc.id !== currentUser.id && (
                       <div className="member-actions">
-                        <button
-                          type="button"
-                          className="secondary-btn"
-                          onClick={() => toggleMemberRole(acc.id)}
-                        >
-                          Make {acc.role === "admin" ? "Researcher" : "Admin"}
-                        </button>
                         <button
                           type="button"
                           className="danger-btn"
@@ -2361,6 +2355,10 @@ export default function App() {
       .maybeSingle();
 
     if (!profile) {
+      const resolvedRole: Role =
+        (user.email || "").toLowerCase() === ADMIN_EMAIL
+          ? "admin"
+          : "researcher";
       const fallbackProfile = {
         id: user.id,
         name:
@@ -2368,7 +2366,7 @@ export default function App() {
           user.email?.split("@")[0] ||
           "Researcher",
         email: user.email || "",
-        role: "researcher" as Role,
+        role: resolvedRole,
         title:
           (user.user_metadata?.title as string) || "Clinical Researcher",
       };
@@ -2381,11 +2379,21 @@ export default function App() {
     }
 
     if (profile) {
+      const enforcedRole: Role =
+        (profile.email || "").toLowerCase() === ADMIN_EMAIL
+          ? "admin"
+          : "researcher";
+      if (profile.role !== enforcedRole) {
+        await supabase
+          .from("profiles")
+          .update({ role: enforcedRole })
+          .eq("id", profile.id);
+      }
       const mapped: UserAccount = {
         id: profile.id,
         name: profile.name,
         email: profile.email,
-        role: (profile.role as Role) || "researcher",
+        role: enforcedRole,
         title: profile.title || "Clinical Researcher",
         createdAt: (profile.created_at || "").slice(0, 10),
       };
@@ -2402,7 +2410,10 @@ export default function App() {
               id: p.id,
               name: p.name,
               email: p.email,
-              role: (p.role as Role) || "researcher",
+              role:
+                (p.email || "").toLowerCase() === ADMIN_EMAIL
+                  ? ("admin" as Role)
+                  : ("researcher" as Role),
               title: p.title || "Clinical Researcher",
               createdAt: (p.created_at || "").slice(0, 10),
             })),

@@ -21,13 +21,13 @@ export interface PasswordCheck {
 export const EmailSchema = z
   .string()
   .trim()
-  .min(1, "Work email is required.")
-  .max(254, "Work email must be 254 characters or fewer.")
-  .email("Enter a valid work email address (e.g. name@hospital.org).")
+  .min(1, "Email is required.")
+  .max(254, "Email must be 254 characters or fewer.")
+  .email("Enter a valid email address (e.g. name@gmail.com).")
   .refine((val) => {
     const domain = val.toLowerCase().split("@")[1];
     return !domain || !BLOCKED_DOMAINS.has(domain);
-  }, "Please use a valid hospital or personal email domain.");
+  }, "Please use a valid email domain (e.g. gmail.com or yahoo.com).");
 
 export const FullNameSchema = z
   .string()
