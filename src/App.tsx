@@ -517,7 +517,7 @@ function LoginPage({
                         setEmail(event.target.value);
                         setFieldErrors((p) => ({ ...p, loginEmail: "" }));
                       }}
-                      placeholder="name@hospital.org"
+                      placeholder="name@gmail.com"
                       autoComplete="email"
                     />
                   </div>
